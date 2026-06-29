@@ -29,9 +29,11 @@ El **Client ID es público** (viaja en el navegador por diseño), por eso se
 versiona en `src/config.ts`. En Google Cloud Console → Credenciales → cliente
 OAuth 2.0 de tipo *Web*, añade a **Orígenes de JavaScript autorizados**:
 
-- `https://csilvasantin.github.io`
+- `https://www.carlossilva.info` (dominio custom que sirve Pages)
+- `https://csilvasantin.github.io` (dominio Pages por defecto)
 - `http://localhost:5173` (dev)
 
+Google exige HTTPS para dominios reales (http solo vale para localhost).
 Override opcional en build: `VITE_GOOGLE_CLIENT_ID`.
 
 ## Desarrollo
@@ -44,5 +46,14 @@ npm run build    # tsc -b && vite build → dist/
 
 ## Deploy
 
-GitHub Pages vía Actions (`.github/workflows/deploy.yml`) al hacer push a
-`main`. URL: https://csilvasantin.github.io/admira-prehome/
+GitHub Pages sirviendo la rama `gh-pages` (build de `dist/`). Para re-desplegar:
+
+```bash
+npm run build
+cd dist && touch .nojekyll && cp index.html 404.html
+git init -q && git checkout -b gh-pages && git add -A && git commit -m "Deploy"
+git push --force https://github.com/csilvasantin/admira-prehome.git gh-pages
+```
+
+URL: https://www.carlossilva.info/admira-prehome/
+(también https://csilvasantin.github.io/admira-prehome/)

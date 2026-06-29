@@ -6,9 +6,12 @@
 //
 // To make real sign-in work you must, in Google Cloud Console → Credentials →
 // your OAuth 2.0 Web client:
-//   • Add the deployed origin to "Authorized JavaScript origins":
-//       https://csilvasantin.github.io
+//   • Add the deployed origins to "Authorized JavaScript origins":
+//       https://www.carlossilva.info   (custom domain serving Pages)
+//       https://csilvasantin.github.io  (default Pages domain)
 //   • (for local dev) http://localhost:5173
+//   Google requires HTTPS origins for real domains (http is only allowed for
+//   localhost), so sign-in works on the https:// URLs above.
 //
 // The value can be overridden at build time with VITE_GOOGLE_CLIENT_ID.
 export const GOOGLE_CLIENT_ID: string =
