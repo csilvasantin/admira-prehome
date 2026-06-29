@@ -1,0 +1,48 @@
+# admira-prehome
+
+Pantalla de **prehome / login** de [admira.live](https://www.admira.live) con
+estética pixel-art VGA (*Indiana Jones and the Fate of Atlantis*). Recreada a
+partir del design handoff (`design_handoff_admira_prehome/`) siguiendo el patrón
+de los proyectos hermanos: **React 19 + TypeScript + Vite**.
+
+## Qué hace
+
+Un emblema dorado gira en un `<canvas>` mientras la app "conecta" (barra de
+progreso pixelada). Al 100% aparece **"ENTRAR CON GOOGLE"**, que dispara el
+**OAuth real de Google** (Google Identity Services). Tras autenticar, muestra
+`◆ ACCESO CONCEDIDO ◆` y entra a la home autenticada con el perfil real.
+
+Fases: `connecting → ready → auth → welcome` (+ `error`).
+
+## Arquitectura
+
+- `src/components/Prehome.tsx` — pantalla de entrada (gate) con las 4 fases.
+- `src/components/Emblem.tsx` — emblema canvas portado del handoff (`draw()` /
+  `cloud()`), rotación cuantizada a 24 pasos, ×2.2 en fase `auth`.
+- `src/lib/googleAuth.ts` — OAuth real vía GIS (`initTokenClient`) + userinfo.
+- `src/App.tsx` — gate: muestra `Prehome` hasta autenticar, luego la home.
+- `src/config.ts` — Client ID, `connectSeconds`, `scanlines`.
+
+## Configurar el OAuth de Google
+
+El **Client ID es público** (viaja en el navegador por diseño), por eso se
+versiona en `src/config.ts`. En Google Cloud Console → Credenciales → cliente
+OAuth 2.0 de tipo *Web*, añade a **Orígenes de JavaScript autorizados**:
+
+- `https://csilvasantin.github.io`
+- `http://localhost:5173` (dev)
+
+Override opcional en build: `VITE_GOOGLE_CLIENT_ID`.
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # tsc -b && vite build → dist/
+```
+
+## Deploy
+
+GitHub Pages vía Actions (`.github/workflows/deploy.yml`) al hacer push a
+`main`. URL: https://csilvasantin.github.io/admira-prehome/

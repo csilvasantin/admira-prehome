@@ -1,0 +1,436 @@
+/* ADMIRA.LIVE — Prehome / Login.
+   Pixel-art VGA aesthetic (Indiana Jones / Fate of Atlantis). Tokens, layout and
+   animations ported from the design handoff (README → Design Tokens). No
+   border-radius anywhere — everything is straight-edged pixel-deco. */
+
+:root {
+  --bg-page-a: #160f06;
+  --bg-page-b: #070401;
+  --bg-screen: #1c1308;
+  --gold-bright: #e8c25a;
+  --gold-amber: #d89a3a;
+  --copper: #b5651d;
+  --copper-dark: #8f4f17;
+  --brown-outline: #3a2a14;
+  --brown-deep: #2a1d0e;
+  --shadow: #0c0702;
+  --cream: #f4e2b0;
+  --track: #0d0902;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+#root {
+  min-height: 100vh;
+}
+
+@keyframes blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.28;
+  }
+}
+@keyframes flick {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  45% {
+    opacity: 0.1;
+  }
+  70% {
+    opacity: 0.2;
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(9px) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- stage ---- */
+.prehome-stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, var(--bg-page-a), var(--bg-page-b));
+  font-family: 'Press Start 2P', monospace;
+  padding: 24px;
+}
+
+.prehome-frame {
+  position: relative;
+  width: min(92vw, 980px);
+  aspect-ratio: 8 / 5;
+  background: var(--bg-screen);
+  box-shadow:
+    0 0 0 4px var(--brown-outline),
+    0 0 0 9px var(--copper),
+    0 0 0 13px var(--brown-deep),
+    0 0 0 17px var(--shadow),
+    0 26px 70px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.overlay-wash {
+  background: radial-gradient(circle at 50% 56%, rgba(216, 154, 58, 0.18), transparent 46%);
+}
+.overlay-scanlines {
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0 2px, transparent 2px 4px);
+}
+.overlay-flicker {
+  background: #1c1308;
+  mix-blend-mode: overlay;
+  animation: flick 0.14s steps(2) infinite;
+}
+.overlay-vignette {
+  background: radial-gradient(circle at 50% 44%, transparent 38%, rgba(7, 4, 1, 0.6));
+}
+
+.corner {
+  position: absolute;
+  color: var(--copper);
+  font-size: 13px;
+}
+.corner.tl {
+  top: 10px;
+  left: 14px;
+}
+.corner.tr {
+  top: 10px;
+  right: 14px;
+}
+.corner.bl {
+  bottom: 10px;
+  left: 14px;
+}
+.corner.br {
+  bottom: 10px;
+  right: 14px;
+}
+
+.prehome-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6.5% 8% 6%;
+  text-align: center;
+}
+
+/* ---- header ---- */
+.prehome-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+.kicker {
+  font-family: 'VT323', monospace;
+  font-size: clamp(15px, 2vw, 23px);
+  letter-spacing: 7px;
+  white-space: nowrap;
+  color: var(--gold-amber);
+  text-shadow: 1px 1px 0 var(--brown-deep);
+}
+.title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(20px, 4.6vw, 46px);
+  line-height: 1;
+  color: var(--gold-bright);
+  text-shadow: 3px 3px 0 #7a3f12, 6px 6px 0 var(--brown-deep);
+  letter-spacing: 2px;
+  margin: 0;
+}
+.title .dot {
+  color: var(--copper);
+}
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(70%, 420px);
+}
+.rule-line {
+  flex: 1;
+  height: 3px;
+}
+.rule-line.left {
+  background: linear-gradient(90deg, transparent, var(--copper-dark));
+}
+.rule-line.right {
+  background: linear-gradient(90deg, var(--copper-dark), transparent);
+}
+.rule-diamond {
+  color: var(--gold-amber);
+  font-size: 12px;
+}
+
+/* ---- emblem ---- */
+.emblem-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 18px rgba(232, 194, 90, 0.25));
+}
+.emblem-canvas {
+  width: clamp(150px, 24vmin, 260px);
+  height: clamp(150px, 24vmin, 260px);
+  image-rendering: pixelated;
+}
+
+/* ---- footer (phase-driven) ---- */
+.prehome-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 122px;
+  justify-content: flex-end;
+}
+
+.status {
+  font-family: 'VT323', monospace;
+  font-size: clamp(18px, 2.4vw, 28px);
+  letter-spacing: 5px;
+  color: var(--gold-bright);
+  text-shadow: 1px 1px 0 var(--brown-deep);
+  animation: blink 1.15s steps(1) infinite;
+  min-height: 28px;
+}
+
+.progress-track {
+  position: relative;
+  width: min(74%, 560px);
+  height: 30px;
+  background: var(--track);
+  box-shadow: inset 0 0 0 2px var(--brown-outline), 0 0 0 3px var(--copper), 0 0 0 5px var(--shadow);
+}
+.progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(#f0cf6a, #d89a3a 52%, #a85c1a);
+  transition: width 0.12s linear;
+}
+.progress-cells {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 14px, #0d0902 14px 18px);
+  pointer-events: none;
+}
+.progress-shine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: rgba(255, 240, 200, 0.18);
+  pointer-events: none;
+}
+.pct-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(11px, 1.5vw, 16px);
+  color: var(--gold-amber);
+  letter-spacing: 2px;
+}
+
+/* ---- ready: google sign-in ---- */
+.ready-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: rise 0.35s ease both;
+}
+.google-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(11px, 1.7vw, 16px);
+  letter-spacing: 2px;
+  color: var(--cream);
+  padding: 18px 28px;
+  background: linear-gradient(#281a06, #160d03);
+  border: none;
+  box-shadow:
+    inset 0 0 0 2px var(--brown-outline),
+    0 0 0 3px var(--copper),
+    0 6px 0 var(--shadow),
+    0 0 20px rgba(232, 194, 90, 0.28);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.google-btn:hover {
+  box-shadow:
+    inset 0 0 0 2px #5a3d18,
+    0 0 0 3px var(--gold-bright),
+    0 6px 0 var(--shadow),
+    0 0 26px rgba(232, 194, 90, 0.45);
+  transform: translateY(-1px);
+}
+.google-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 0 0 2px var(--brown-outline),
+    0 0 0 3px var(--copper),
+    0 2px 0 var(--shadow);
+}
+.google-btn:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+.google-g {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.5em;
+  background: linear-gradient(135deg, #4285f4 0%, #ea4335 38%, #fbbc05 66%, #34a853 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.prompt {
+  font-family: 'VT323', monospace;
+  font-size: clamp(16px, 2.1vw, 24px);
+  letter-spacing: 4px;
+  color: var(--gold-amber);
+  animation: blink 1.2s steps(1) infinite;
+}
+
+/* ---- auth ---- */
+.auth-sub {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(9px, 1.2vw, 12px);
+  color: #8f6a2a;
+  letter-spacing: 2px;
+}
+
+/* ---- error ---- */
+.error-msg {
+  font-family: 'VT323', monospace;
+  font-size: clamp(16px, 2.1vw, 24px);
+  letter-spacing: 3px;
+  color: #e0563a;
+  text-shadow: 1px 1px 0 var(--brown-deep);
+}
+.retry-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(9px, 1.3vw, 12px);
+  letter-spacing: 2px;
+  color: var(--cream);
+  cursor: pointer;
+  padding: 12px 18px;
+  background: linear-gradient(#281a06, #160d03);
+  border: none;
+  box-shadow: inset 0 0 0 2px var(--brown-outline), 0 0 0 3px var(--copper), 0 4px 0 var(--shadow);
+}
+
+/* ---- welcome ---- */
+.welcome-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: rise 0.35s ease both;
+}
+.welcome-granted {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(13px, 1.9vw, 20px);
+  color: var(--gold-bright);
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 var(--brown-deep);
+}
+.welcome-sub {
+  font-family: 'VT323', monospace;
+  font-size: clamp(18px, 2.3vw, 26px);
+  letter-spacing: 4px;
+  color: var(--gold-amber);
+}
+
+/* ---- authed home (after real OAuth) ---- */
+.home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, var(--bg-page-a), var(--bg-page-b));
+  font-family: 'Press Start 2P', monospace;
+  color: var(--gold-bright);
+  padding: 24px;
+}
+.home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  padding: 40px 36px;
+  background: var(--bg-screen);
+  box-shadow:
+    0 0 0 4px var(--brown-outline),
+    0 0 0 9px var(--copper),
+    0 0 0 13px var(--brown-deep),
+    0 0 0 17px var(--shadow),
+    0 26px 70px rgba(0, 0, 0, 0.75);
+}
+.home-avatar {
+  width: 72px;
+  height: 72px;
+  image-rendering: auto;
+  box-shadow: 0 0 0 3px var(--copper), 0 0 0 6px var(--shadow);
+}
+.home-hello {
+  font-size: clamp(12px, 1.8vw, 18px);
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 var(--brown-deep);
+}
+.home-email {
+  font-family: 'VT323', monospace;
+  font-size: clamp(16px, 2vw, 22px);
+  letter-spacing: 2px;
+  color: var(--gold-amber);
+}
+.home-signout {
+  margin-top: 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(9px, 1.3vw, 12px);
+  letter-spacing: 2px;
+  color: var(--cream);
+  cursor: pointer;
+  padding: 12px 18px;
+  background: linear-gradient(#281a06, #160d03);
+  border: none;
+  box-shadow: inset 0 0 0 2px var(--brown-outline), 0 0 0 3px var(--copper), 0 4px 0 var(--shadow);
+}
+
+@media (max-width: 560px) {
+  .prehome-frame {
+    width: 100vw;
+    aspect-ratio: auto;
+    min-height: 100vh;
+  }
+}
